@@ -44,15 +44,16 @@ const PROFESSIONAL_LOADING_MESSAGES = [
 ];
 
 const ACADEMIC_LOADING_MESSAGES = [
-  "Structuring curriculum flow...",
-  "Drafting learning objectives...",
-  "Defining core vocabulary...",
-  "Designing infographic process diagram...",
-  "Drawing custom academic icons...",
-  "Compiling analysis section...",
-  "Designing review quiz...",
-  "Summarizing key takeaways...",
-  "Finalizing academic format..."
+  "Calibrating data-ink ratio...",
+  "Assigning research roles (PI & Specialist)...",
+  "Simulating logic filtration systems...",
+  "Stitching concepts with glowing thread...",
+  "Constructing modular dashboard...",
+  "Balancing text and visual hierarchy...",
+  "Verifying citations and integrity...",
+  "Synthesizing world-class curriculum...",
+  "Applying 'Intellectual Kawaii' polish...",
+  "Finalizing knowledge architecture..."
 ];
 
 function App() {
@@ -194,7 +195,7 @@ function App() {
   const getUrlDescription = () => {
     if (styleMode === 'elementary') return "We'll simplify and rewrite the website content into a fun, easy-to-read poster for kids.";
     if (styleMode === 'professional') return "We'll synthesize the link into a professional 'Visual MBA' cheat sheet.";
-    if (styleMode === 'academic') return "We'll restructure the content into a rigorous 9-point curriculum format.";
+    if (styleMode === 'academic') return "We'll restructure the content into a rigorous 9-point world-class curriculum.";
     return "We'll analyze the content and generate a scaffolded infographic based on the key insights.";
   }
 

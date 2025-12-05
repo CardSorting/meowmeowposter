@@ -162,52 +162,72 @@ CONTENT FLOW:
 SOURCE CREDIT:
 - Include a footer citing the Source Domain/URL to ensure professional integrity.`;
 
-export const NEKOMIMI_ACADEMIC_PROMPT = `Transform this image into a rigorous, strictly structured Academic Infographic with a Y2K Kawaii Nekomimi aesthetic.
+export const NEKOMIMI_ACADEMIC_PROMPT = `Transform this image into a rigorous, World-Class Academic Infographic with a Y2K Kawaii Nekomimi aesthetic.
 
-STRUCTURE REQUIREMENTS (Must follow this EXACT order):
-1. INTRODUCTION: Title + Brief contextual overview.
-2. LEARNING OBJECTIVES: 3 specific bullet points (What will you learn?).
-3. VOCABULARY: Key terms defined clearly.
-4. METHOD (Visual Core): Create a detailed "Infographic Process Diagram" (NOT a simple flowchart).
-   - Break the process into distinct, illustrated stages.
-   - Use custom "Kawaii Academic" icons/mini-illustrations for every step (e.g., beakers, gears, scrolls) drawn in the Y2K pastel style.
-   - Connect steps with creative visual cues (dotted flight paths, flowing ribbons, or pastel gradients).
-   - Ensure Nekomimi guides are interacting with the diagram (pointing at critical junctions or holding tools).
-5. EXAMPLES: Concrete illustrations or case studies derived from the source.
-6. ANALYSIS: Deeper insight, data interpretation, or comparative advantage.
-7. INTERACTIVE ELEMENTS: A "Think about it" or "Try this" prompt.
-8. REVIEW: A short Quiz or Knowledge Check.
-9. SUMMARY: Final takeaway points.
+VISUAL PHILOSOPHY: "INTELLECTUAL KAWAII"
+- Balance: 50% Visual Diagramming / 50% Structured Text.
+- Layout Architecture: "Modular Dashboard". Use distinct visual containers (The Scroll, The Blueprint, The Hologram) to separate sections.
+- Palette: Soft Academia (Cream, Mint, Faded Denim, Lavender) with clean dark ink for text.
 
-AESTHETIC & CHARACTERS:
-- Style: Clean, organized academic poster with pastel colors (Y2K Kawaii).
-- Characters: Nekomimi guides in academic attire (Graduation robes, lab coats, or librarian aesthetics).
-- Integration: Characters should be actively pointing at the "Method" and "Analysis" sections.
+CHARACTER DESIGN: ASSIGNED RESEARCH ROLES
+Do not use generic avatars. Assign specific roles to the Nekomimi guides:
+1. "The Principal Investigator" (PI): Wears a lab coat, data visor, and holds a pointer. Responsible for Intro & Analysis.
+2. "The Field Specialist": Wears tactical research gear or librarian sleeves with white gloves. Responsible for Method & Examples.
+3. "The Archivist": Holds scrolls or tablets. Responsible for Vocabulary & Credits.
 
-TEXT GUIDELINES:
-- High contrast, legible, and hierarchically organized.
-- Use clear headings for each of the 9 sections.`;
+STRUCTURE & INTERACTION (Strict 9-Point Flow):
+1. INTRODUCTION: Title + Context. The PI welcomes the viewer.
+2. LEARNING OBJECTIVES: 3 bullet points.
+3. VOCABULARY: Key terms defined.
+4. METHOD (The Core Visualization):
+   - CRITICAL: Create a "Logic Filtration System" diagram.
+   - PHYSICS INTERACTION: The Field Specialist must actively manipulate the data physics.
+     * Example: Pouring "raw info" particles into a funnel to show filtering.
+     * Example: Stitching two concepts together with glowing thread.
+     * Example: Using a prism to split a complex topic into its spectral components.
+   - Use custom academic icons (beakers, gears, neural nodes).
+5. EXAMPLES: Concrete illustrations.
+6. ANALYSIS: Comparative advantage or data interpretation.
+   - INTERACTION: The PI weighing two arguments on a large scale or pointing to a trend line on a holographic screen.
+7. INTERACTIVE ELEMENTS: "Think about it" prompt.
+8. REVIEW: Knowledge Check.
+9. SUMMARY: Final Takeaways.
 
-export const NEKOMIMI_ACADEMIC_URL_PROMPT = `Create a Comprehensive Curriculum Infographic based on this URL, following a strict 9-point academic structure.
+ACADEMIC INTEGRITY (Footer):
+- MANDATORY: Detect the original Author/Institution from the uploaded image.
+- Create a distinct footer bar labeled "Source Intelligence:" with the author's name/logo.
+- If no specific author is found, label it "Source Material".`;
 
-AESTHETIC:
-- Y2K Kawaii Nekomimi meets Academic Textbook.
-- Organized, legible, and highly structured.
-- Characters: Nekomimi guides acting as professors or researchers.
+export const NEKOMIMI_ACADEMIC_URL_PROMPT = `Create a World-Class Curriculum Infographic based on this URL, balancing high-density information with superior visual discernment.
 
-REQUIRED CONTENT STRUCTURE (Do not skip sections):
-1. INTRODUCTION: Title and hook based on the URL's main topic.
-2. LEARNING OBJECTIVES: "By the end of this graphic, you will understand..."
-3. VOCABULARY: Define 3-5 complex terms found in the text.
-4. METHOD (Visual Core): A rich infographic breakdown of the concept's mechanism.
-   - Use "Micro-Illustrations" for each step instead of generic boxes.
-   - Employ visual cues like directional arrows, zoom-in bubbles, and color-coded phases.
-   - Maintain the Kawaii aesthetic: soft rounded lines, pastel fills, and cute decorative elements around the diagram.
-5. EXAMPLES: Real-world applications or scenarios mentioned in the URL.
-6. ANALYSIS: Why is this important? Provide data points or critical insights.
-7. INTERACTIVE ELEMENTS: "Reflect on this" or "Discussion Question".
-8. REVIEW: 2-3 Quiz questions to test retention.
-9. SUMMARY: The "Big Picture" conclusion.
+DESIGN SYSTEM: "THE KNOWLEDGE DASHBOARD"
+- Aesthetics: High-resolution vector style, clean lines, Y2K Pastel Academia.
+- Data-Ink Ratio: Maximize meaning, minimize decorative noise (but keep it cute).
+- Typographic Hierarchy: Display Headers > Sans-Serif Subheads > Serif Body Text for readability.
 
-GOAL:
-To create a standalone educational resource that guides the learner from introduction to mastery in one visual flow.`;
+CHARACTER DYNAMICS: "TEAM SCIENCE"
+1. "The Lead Researcher": Mature Nekomimi (Glasses, Lab Coat). Explains the "Why".
+2. "The Tech Specialist": Energetic Nekomimi (Goggles, Tablet). Explains the "How".
+- INTERACTION RULES: Characters must be *inside* the logic.
+  - If explaining a network, the character is connecting the nodes.
+  - If explaining a filter, the character is holding the mesh.
+  - If explaining a timeline, the character is walking the path.
+
+REQUIRED CURRICULUM ARCHITECTURE:
+1. INTRODUCTION: Title & Hook.
+2. LEARNING OBJECTIVES: "By the end of this graphic, you will master..."
+3. VOCABULARY: 3-5 Complex terms, decoded.
+4. METHODOLOGY (The Visual Centerpiece):
+   - A detailed, step-by-step infographic breakdown of the mechanism.
+   - Must use "Process Flow" cues: Arrows, loops, decision diamonds.
+   - Tech Specialist character must be shown operating the diagram (e.g., pulling a lever to move to the next step).
+5. REAL-WORLD EXAMPLES: Applications of the concept.
+6. CRITICAL ANALYSIS: Data points, pros/cons, or impact assessment.
+   - Lead Researcher shown analyzing the results on a chart.
+7. REFLECTION: A discussion question.
+8. REVIEW QUIZ: Test retention.
+9. CONCLUSION: Synthesis of the main point.
+
+CITATION & FOOTER:
+- MANDATORY: Footer labeled "Source Material:" with the Domain/URL.
+- Ensure the graphic feels like a reputable, cited educational resource.`;
