@@ -1,17 +1,37 @@
 import React, { useState } from 'react';
-import { Sparkles, Wand2, Download, RefreshCw, Eraser, AlertCircle, ArrowRight, ArrowLeft, Info, Gem } from 'lucide-react';
+import { Sparkles, Wand2, Download, RefreshCw, AlertCircle, ArrowLeft, Info, Gem, Globe, Image as ImageIcon, Link } from 'lucide-react';
 import { ImageUploader } from './components/ImageUploader';
 import { Button } from './components/Button';
-import { editImageWithGemini } from './services/geminiService';
-import { GeneratedImageResult, NEKOMIMI_PROMPT } from './types';
+import { editImageWithGemini, generateImageFromUrl } from './services/geminiService';
+import { GeneratedImageResult, NEKOMIMI_PROMPT, NEKOMIMI_URL_PROMPT } from './types';
 
 type Step = 'upload' | 'processing' | 'result';
+type InputType = 'image' | 'url';
+
+const LOADING_MESSAGES = [
+  "Analyzing content structure...",
+  "Designing scaffolded layout...",
+  "Synthesizing key insights...",
+  "Generating vector diagrams...",
+  "Optimizing for readability...",
+  "Applying Nekomimi guides...",
+  "Dual-coding concepts...",
+  "Finalizing educational polish..."
+];
 
 function App() {
   const [currentStep, setCurrentStep] = useState<Step>('upload');
+  const [inputType, setInputType] = useState<InputType>('image');
+  
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [urlInput, setUrlInput] = useState<string>('');
+  
   const [generatedImage, setGeneratedImage] = useState<GeneratedImageResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  // Processing state
+  const [progress, setProgress] = useState(0);
+  const [loadingMessage, setLoadingMessage] = useState(LOADING_MESSAGES[0]);
 
   const handleImageSelect = (file: File) => {
     setSelectedFile(file);
@@ -24,36 +44,81 @@ function App() {
     setError(null);
   };
 
-  const handleGenerate = async () => {
-    if (!selectedFile) return;
-
-    // API Key Check for Gemini 3 Pro
+  const checkApiKey = async () => {
     if (window.aistudio) {
       try {
         const hasKey = await window.aistudio.hasSelectedApiKey();
         if (!hasKey) {
           await window.aistudio.openSelectKey();
-          // We assume success if no error was thrown, proceeding...
         }
+        return true;
       } catch (err) {
         console.error("API Key selection failed or cancelled", err);
         setError("You need to select a valid API Key to use the Pro model.");
-        return;
+        return false;
       }
     }
+    return true; // Fallback for dev env
+  };
+
+  const handleGenerate = async () => {
+    if (inputType === 'image' && !selectedFile) return;
+    if (inputType === 'url' && !urlInput.trim()) return;
+
+    const hasKey = await checkApiKey();
+    if (!hasKey) return;
     
     setCurrentStep('processing');
     setError(null);
     setGeneratedImage(null);
+    setProgress(0);
+    setLoadingMessage(LOADING_MESSAGES[0]);
+
+    // Start progress simulation
+    const progressInterval = setInterval(() => {
+      setProgress(prev => {
+        if (prev >= 95) return prev;
+        // Move quickly at first, then slow down
+        const remaining = 100 - prev;
+        const jump = Math.max(0.2, Math.random() * (remaining * 0.1)); 
+        return Math.min(95, prev + jump);
+      });
+    }, 400);
+
+    // Start message cycling
+    let msgIndex = 0;
+    const msgInterval = setInterval(() => {
+      msgIndex = (msgIndex + 1) % LOADING_MESSAGES.length;
+      setLoadingMessage(LOADING_MESSAGES[msgIndex]);
+    }, 2500);
 
     try {
-      const result = await editImageWithGemini(selectedFile, NEKOMIMI_PROMPT);
-      setGeneratedImage(result);
-      setCurrentStep('result');
+      let result: GeneratedImageResult;
+      
+      if (inputType === 'image' && selectedFile) {
+        result = await editImageWithGemini(selectedFile, NEKOMIMI_PROMPT);
+      } else {
+        result = await generateImageFromUrl(urlInput, NEKOMIMI_URL_PROMPT);
+      }
+      
+      // Complete progress
+      setProgress(100);
+      setLoadingMessage("Magic complete!");
+      
+      // Small delay to ensure user sees 100%
+      setTimeout(() => {
+        setGeneratedImage(result);
+        setCurrentStep('result');
+        clearInterval(progressInterval);
+        clearInterval(msgInterval);
+      }, 600);
+      
     } catch (err: any) {
       console.error(err);
       setError(err.message || "Something went wrong during generation.");
       setCurrentStep('upload');
+      clearInterval(progressInterval);
+      clearInterval(msgInterval);
     }
   };
 
@@ -69,7 +134,7 @@ function App() {
 
   const handleStartOver = () => {
     setCurrentStep('upload');
-    setSelectedFile(null);
+    // Don't clear inputs so user can retry easily if they want
     setGeneratedImage(null);
   };
 
@@ -89,7 +154,7 @@ function App() {
           <div className="flex items-center gap-4">
              {/* Step Indicator */}
              <div className="hidden sm:flex items-center gap-2 text-xs font-semibold">
-                <span className={`px-2 py-1 rounded-full ${currentStep === 'upload' ? 'bg-brand-500 text-white' : 'text-gray-400'}`}>1. Upload</span>
+                <span className={`px-2 py-1 rounded-full ${currentStep === 'upload' ? 'bg-brand-500 text-white' : 'text-gray-400'}`}>1. Source</span>
                 <span className="text-gray-300">→</span>
                 <span className={`px-2 py-1 rounded-full ${currentStep === 'processing' ? 'bg-brand-500 text-white' : 'text-gray-400'}`}>2. Magic</span>
                 <span className="text-gray-300">→</span>
@@ -102,7 +167,7 @@ function App() {
       <main className="flex-grow flex items-center justify-center p-4 sm:p-8">
         <div className="w-full max-w-2xl mx-auto">
           
-          {/* STEP 1: UPLOAD */}
+          {/* STEP 1: UPLOAD / URL */}
           {currentStep === 'upload' && (
             <div className="animate-fade-in-up space-y-8">
               <div className="text-center space-y-4">
@@ -111,35 +176,91 @@ function App() {
                   POWERED BY GEMINI 3 PRO
                 </div>
                 <h2 className="text-4xl md:text-5xl font-display font-bold text-gray-900 leading-tight">
-                  Turn any image into <br/>
+                  Turn ideas into <br/>
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-purple-600">
                     Kawaii Educational Art
                   </span>
                 </h2>
                 <p className="text-lg text-gray-600 leading-relaxed max-w-lg mx-auto">
-                  Upload a photo to automatically transform it into a professional, high-resolution anime-style educational poster.
+                  Transform an image or use a website URL to automatically create a professional anime-style educational poster.
                 </p>
               </div>
 
               <div className="bg-white p-6 rounded-3xl shadow-xl shadow-brand-100/50 border border-brand-50 space-y-6">
-                <ImageUploader 
-                  onImageSelect={handleImageSelect}
-                  selectedFile={selectedFile}
-                  onClear={handleClearImage}
-                />
                 
-                {selectedFile && (
-                  <div className="animate-fade-in-up">
-                    <Button 
-                      onClick={handleGenerate} 
-                      variant="accent"
-                      className="w-full h-14 text-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all"
-                      leftIcon={<Wand2 className="w-6 h-6" />}
+                {/* Tabs */}
+                <div className="flex justify-center">
+                  <div className="bg-brand-50 p-1 rounded-xl inline-flex">
+                    <button
+                      onClick={() => setInputType('image')}
+                      className={`flex items-center gap-2 px-6 py-2 rounded-lg font-medium text-sm transition-all ${
+                        inputType === 'image' 
+                          ? 'bg-white text-brand-600 shadow-sm' 
+                          : 'text-brand-400 hover:text-brand-500'
+                      }`}
                     >
-                      Generate Transformation
-                    </Button>
+                      <ImageIcon className="w-4 h-4" />
+                      From Image
+                    </button>
+                    <button
+                      onClick={() => setInputType('url')}
+                      className={`flex items-center gap-2 px-6 py-2 rounded-lg font-medium text-sm transition-all ${
+                        inputType === 'url' 
+                          ? 'bg-white text-brand-600 shadow-sm' 
+                          : 'text-brand-400 hover:text-brand-500'
+                      }`}
+                    >
+                      <Globe className="w-4 h-4" />
+                      From URL
+                    </button>
                   </div>
-                )}
+                </div>
+
+                <div className="min-h-[320px]">
+                  {inputType === 'image' ? (
+                    <div className="animate-fade-in-up">
+                      <ImageUploader 
+                        onImageSelect={handleImageSelect}
+                        selectedFile={selectedFile}
+                        onClear={handleClearImage}
+                      />
+                    </div>
+                  ) : (
+                    <div className="animate-fade-in-up flex flex-col justify-center h-80 space-y-4 bg-brand-50/30 rounded-2xl border-2 border-dashed border-brand-200 p-8">
+                      <div className="text-center space-y-2 mb-2">
+                        <div className="w-12 h-12 bg-blue-100 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                          <Link className="w-6 h-6" />
+                        </div>
+                        <h3 className="text-lg font-display font-semibold text-gray-800">
+                          Paste a Website URL
+                        </h3>
+                        <p className="text-sm text-gray-500 max-w-xs mx-auto">
+                          We'll analyze the content and generate an infographic based on the key insights.
+                        </p>
+                      </div>
+                      
+                      <input
+                        type="url"
+                        placeholder="https://en.wikipedia.org/wiki/Cat"
+                        value={urlInput}
+                        onChange={(e) => setUrlInput(e.target.value)}
+                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition-all text-gray-700 bg-white shadow-sm"
+                      />
+                    </div>
+                  )}
+                </div>
+                
+                <div className="animate-fade-in-up">
+                  <Button 
+                    onClick={handleGenerate} 
+                    variant="accent"
+                    className="w-full h-14 text-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all"
+                    disabled={inputType === 'image' ? !selectedFile : !urlInput.trim()}
+                    leftIcon={<Wand2 className="w-6 h-6" />}
+                  >
+                    {inputType === 'image' ? 'Transform Image' : 'Visualize Insights'}
+                  </Button>
+                </div>
               </div>
               
               {error && (
@@ -153,35 +274,61 @@ function App() {
 
           {/* STEP 2: PROCESSING */}
           {currentStep === 'processing' && (
-            <div className="animate-fade-in-up flex flex-col items-center justify-center min-h-[50vh] text-center space-y-8">
-              <div className="relative w-40 h-40">
-                <div className="absolute inset-0 bg-brand-200 rounded-full animate-ping opacity-20"></div>
-                <div className="absolute inset-0 bg-gradient-to-tr from-brand-300 to-purple-300 rounded-full animate-pulse-slow blur-xl opacity-40"></div>
-                <div className="relative bg-white w-full h-full rounded-full shadow-2xl border-4 border-white flex items-center justify-center overflow-hidden">
-                  {selectedFile && (
-                     <img 
-                      src={URL.createObjectURL(selectedFile)} 
-                      alt="Source" 
-                      className="absolute inset-0 w-full h-full object-cover opacity-50 blur-sm scale-110" 
-                     />
-                  )}
-                  <div className="z-10 bg-white/90 backdrop-blur-md p-4 rounded-full shadow-inner">
-                    <RefreshCw className="w-12 h-12 text-brand-500 animate-spin" />
-                  </div>
-                </div>
+            <div className="animate-fade-in-up flex flex-col items-center justify-center min-h-[50vh] text-center space-y-8 py-12">
+              <div className="relative w-48 h-48">
+                 {/* Background Glow */}
+                 <div className="absolute inset-0 bg-brand-200/50 rounded-full blur-2xl animate-pulse"></div>
+                 
+                 {/* Spinning Rings */}
+                 <div className="absolute inset-0 rounded-full border-[3px] border-dashed border-brand-300 animate-spin" style={{ animationDuration: '10s' }}></div>
+                 <div className="absolute inset-3 rounded-full border-[3px] border-dashed border-purple-300 animate-spin" style={{ animationDuration: '7s', animationDirection: 'reverse' }}></div>
+                 <div className="absolute inset-6 rounded-full border-[3px] border-dashed border-pink-300 animate-spin" style={{ animationDuration: '5s' }}></div>
+
+                 {/* Center Content */}
+                 <div className="absolute inset-4 rounded-full bg-white shadow-xl flex items-center justify-center overflow-hidden border-4 border-white/50 backdrop-blur-sm z-10">
+                    {inputType === 'image' && selectedFile ? (
+                         <img 
+                          src={URL.createObjectURL(selectedFile)} 
+                          alt="Source" 
+                          className="w-full h-full object-cover opacity-60 animate-pulse-slow" 
+                         />
+                      ) : (
+                        <div className="bg-blue-50 w-full h-full flex items-center justify-center animate-pulse-slow">
+                          <Globe className="w-16 h-16 text-blue-300" />
+                        </div>
+                      )}
+                    
+                    {/* Overlay Icon */}
+                    <div className="absolute inset-0 flex items-center justify-center">
+                        <Sparkles className="w-12 h-12 text-brand-500 animate-bounce drop-shadow-md" />
+                    </div>
+                 </div>
               </div>
-              
-              <div className="space-y-3 max-w-md">
-                <h3 className="text-3xl font-display font-bold text-gray-800">
-                  Weaving Magic...
-                </h3>
-                <p className="text-gray-500 text-lg">
-                  Gemini 3 Pro is analyzing your image and crafting a high-fidelity educational poster. This may take a moment.
-                </p>
-                <div className="pt-4 flex justify-center gap-1">
-                  <div className="w-2 h-2 bg-brand-400 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
-                  <div className="w-2 h-2 bg-brand-400 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
-                  <div className="w-2 h-2 bg-brand-400 rounded-full animate-bounce"></div>
+
+              <div className="space-y-4 max-w-md w-full px-6">
+                <div className="space-y-1">
+                   <h3 className="text-3xl font-display font-bold text-gray-800 animate-pulse">
+                     Making Magic...
+                   </h3>
+                   <p className="text-brand-500 font-medium text-lg min-h-[1.75rem] transition-all duration-300">
+                     {loadingMessage}
+                   </p>
+                </div>
+
+                {/* Progress Bar */}
+                <div className="relative pt-2">
+                   <div className="h-4 w-full bg-gray-100 rounded-full overflow-hidden shadow-inner border border-gray-200">
+                      <div 
+                         className="h-full bg-gradient-to-r from-brand-400 via-purple-400 to-brand-500 transition-all duration-300 ease-out flex items-center justify-end pr-1"
+                         style={{ width: `${progress}%` }}
+                      >
+                         <div className="w-full h-full bg-white/20 bg-[length:10px_10px] animate-pulse opacity-30"></div>
+                      </div>
+                   </div>
+                   <div className="flex justify-between text-xs font-semibold text-gray-400 mt-2">
+                      <span>Initiated</span>
+                      <span>{Math.round(progress)}%</span>
+                   </div>
                 </div>
               </div>
             </div>
@@ -225,7 +372,7 @@ function App() {
                   <div className="space-y-1">
                     <h4 className="font-semibold text-gray-800">Pro Tip</h4>
                     <p className="text-sm text-gray-600 leading-relaxed">
-                      We used Gemini 3 Pro for this generation to ensure the sharpest text quality. If the text is still hard to read, try cropping your source image to focus on specific content before uploading.
+                      We used Gemini 3 Pro for this generation. {inputType === 'url' ? "The AI browsed your link to find key facts." : "It ensured high text quality."}
                     </p>
                   </div>
                 </div>

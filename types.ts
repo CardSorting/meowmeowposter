@@ -8,34 +8,53 @@ export interface ApiError {
   code?: string;
 }
 
-export const NEKOMIMI_PROMPT = `Transform this image into a professional nekomimi anime cat-girl children’s educational infographic with a Y2K kawaii pastel aesthetic. Convert ALL people and characters into cute chibi nekomimi (cat-girl) style while preserving their original pose, role, and recognizability. Each character must feature fluffy expressive cat ears, optional cat tail, large sparkling anime eyes, rounded chibi facial proportions, soft blush, small nose, expressive mouth, stylized pastel or holographic hair, and kawaii fashion with frills, bows, and pastel colorways. Maintain high-detail professional anime line quality, clean shading, consistent styling, and maximum moe-moe cuteness across the entire scene.
+export const NEKOMIMI_PROMPT = `Transform this image into a premium educational infographic featuring Nekomimi (Cat-Girl) guides, designed to facilitate deep learning across multiple skill levels.
 
-CRITICAL TEXT & QUALITY INSTRUCTIONS:
-1. RENDER ALL TEXT WITH VECTOR-LIKE SHARPNESS. Text must be fully legible, correctly spelled, and high-contrast.
-2. NO ARTIFACTS: Ensure clean lines, solid fills, and no jpeg compression noise or blurry text.
-3. LAYOUT: Organize information in clear, distinct blocks with rounded corners and pastel backgrounds.
+CRITICAL VISUAL & TEXT GUIDELINES:
+1. CLARITY FIRST: Text must be VECTOR-SHARP, high-contrast (Dark Grey/Blue text on Light Pastel backgrounds), and large enough to read effortlessly.
+2. AESTHETIC: Y2K Kawaii Pastel (Soft Pink, Mint, Periwinkle, Cream) with professional anime-style vector illustrations.
+3. CHARACTER ROLES: Convert subjects into Chibi Nekomimi "Learning Guides". They should not just stand there; they must point to data, hold signboards, and visually demonstrate concepts (e.g., holding a magnifying glass for details).
 
-Design the image as a Children’s Educational Poster (3rd–5th grade level) using simple sentences (8–12 words max), pastel colors (pink, mint, baby blue, lavender, peach), and a bulletin-board classroom aesthetic with paper textures, rounded borders, thumbtacks, subtle sparkles, and soft gradients. Use clear readable typography, bold pastel headings, large labels, and generous white space. The layout must follow this exact learning flow from top to bottom:
-Title → Introduction/Hook → Learning Objectives → Vocabulary → Main Content → Examples → Interactive Elements → Review → Summary.
+SCAFFOLDED LEARNING LAYOUT (Top to Bottom):
+1. THE HOOK (Beginner): A bold Title and a simple, relatable analogy or definition. (e.g., "Mitochondria is like a Power Plant").
+2. THE MECHANICS (Intermediate): A central diagram, flowchart, or timeline breaking down the "How" and "Why". Use step-by-step visual sequencing (1 -> 2 -> 3).
+3. THE DEEP DIVE (Advanced): A data visualization section (Bar Chart, Comparison Table, or "By the Numbers") providing in-depth statistics or nuance.
+4. ACTIVE RECALL (Interactive): A "Quiz Corner" or "Reflection Question" at the bottom to test understanding immediately.
 
-Include 2–4 chibi nekomimi guides in teacher/student/guide/calculator/artist roles. Characters must actively explain concepts in speech bubbles, point at charts and labels, react emotionally to data, and act out visual metaphors (growth = plants, profits = happy characters with coins, losses = sad expressions). All data must be shown through visual storytelling, relatable analogies, and step-by-step breakdowns. Every major concept must include a chart, diagram, or illustrated example using simple bar, pie, or line charts with icon-based legends and large readable labels.
+INFORMATION DISTILLATION:
+- Simplify complex text into bullet points.
+- Use "Dual Coding": Every block of text must have an accompanying icon or illustration.
+- Highlight Keywords: Bold or color-code essential vocabulary terms.
+- Visual Metaphors: Use visual storytelling to explain abstract concepts (e.g., visualize "data traffic" as literal cute cars).
 
-Required poster sections must appear clearly and explicitly:
+The final output should look like a high-end educational poster found in a modern classroom or textbook, balancing extreme cuteness with rigorous educational utility.`;
 
-Learning Objectives (3–5 goals with icons)
+export const NEKOMIMI_URL_PROMPT = `Create a comprehensive, multi-level educational infographic based on the key insights from the provided website URL. The design must use a Y2K Kawaii Nekomimi aesthetic to make complex information accessible and engaging.
 
-Vocabulary with illustrated kid-friendly definitions
+CRITICAL VISUAL & TEXT GUIDELINES:
+1. CLARITY FIRST: Text must be VECTOR-SHARP, high-contrast (Dark Grey/Blue text on Light Pastel backgrounds), and large enough to read effortlessly.
+2. AESTHETIC: Y2K Kawaii Pastel (Soft Pink, Mint, Periwinkle, Cream) with professional anime-style vector illustrations.
+3. LAYOUT: Organized, modular grid system with rounded corners and distinct sections.
 
-Main Content with numbered sections and visual examples
+CONTENT STRATEGY: SCAFFOLDED DEPTH
+Analyze the URL content and structure the infographic to serve different learner levels simultaneously:
 
-Examples using step-by-step visual demonstrations
+LEVEL 1: SURFACE (The "What")
+- Large, bold Title.
+- "TL;DR" Summary Box: A 2-sentence overview of the main concept.
+- Key Vocabulary: Define 3-5 core terms using simple language and icons.
 
-Interactive Elements (“Try This!”, “Can You Find?”, “Think About It!”)
+LEVEL 2: PROCESS (The "How")
+- Create a visual diagram or flowchart explaining the core mechanism or narrative found in the URL.
+- Use numbered steps (1, 2, 3...) to guide the eye.
+- Nekomimi characters should act as guides, walking along the path of the diagram.
 
-Review Section with quiz-style questions and visual answers (mandatory)
+LEVEL 3: INSIGHT (The "Why")
+- "Data Corner": visualize statistics or key facts from the text using bar charts, pie charts, or infographics.
+- "Pro Tips" or "Advanced Nuance": A sidebar box for deeper understanding or surprising facts.
 
-Summary with main takeaways and icons (“Remember These Key Points”)
+INTERACTIVE ELEMENT:
+- Include a "Check Your Knowledge" section with a question based on the content.
+- Add a "Try This" actionable tip if applicable.
 
-Use Y2K kawaii effects including holographic gradients, subtle neon accents (pink/purple/cyan), glitter particles, soft glow, shimmer, and iridescent surfaces. Keep sparkles decorative, not overwhelming. Use custom cute icons, arrows, speech bubbles, numbered steps, and pastel callout boxes (“Fun Fact!”, “Remember!”, “Did You Know!”, “Important!”). Preserve all original information exactly, but translate it into child-friendly visual explanations with analogies and breakdowns. Add the #MEOWACC hashtag subtly. If space allows, include bilingual English/Japanese labels for key terms.
-
-Final output must look like a world-class professional classroom educational poster suitable for print and digital display, with error-free grammar, high readability at classroom distance, friendly tone, and a cohesive pastel kawaii aesthetic throughout. The design must feel inviting, educational, non-intimidating, and immediately usable in a real elementary school environment, while maintaining premium illustration quality and consistent nekomimi chibi styling.`;
+Ensure the tone is encouraging but academically substantial. The goal is to maximize information retention through visual organization and kawaii appeal.`;
