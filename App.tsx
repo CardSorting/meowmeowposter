@@ -1,14 +1,16 @@
+
 import React, { useState } from 'react';
-import { Sparkles, Wand2, Download, RefreshCw, AlertCircle, ArrowLeft, Info, Gem, Globe, Image as ImageIcon, Link } from 'lucide-react';
+import { Sparkles, Wand2, Download, RefreshCw, AlertCircle, ArrowLeft, Info, Gem, Globe, Image as ImageIcon, Link, GraduationCap, School, Briefcase } from 'lucide-react';
 import { ImageUploader } from './components/ImageUploader';
 import { Button } from './components/Button';
 import { editImageWithGemini, generateImageFromUrl } from './services/geminiService';
-import { GeneratedImageResult, NEKOMIMI_PROMPT, NEKOMIMI_URL_PROMPT } from './types';
+import { GeneratedImageResult, NEKOMIMI_PROMPT, NEKOMIMI_URL_PROMPT, NEKOMIMI_ELEMENTARY_PROMPT, NEKOMIMI_ELEMENTARY_URL_PROMPT, NEKOMIMI_PROFESSIONAL_PROMPT, NEKOMIMI_PROFESSIONAL_URL_PROMPT } from './types';
 
 type Step = 'upload' | 'processing' | 'result';
 type InputType = 'image' | 'url';
+type StyleMode = 'deep' | 'elementary' | 'professional';
 
-const LOADING_MESSAGES = [
+const DEEP_LOADING_MESSAGES = [
   "Analyzing content structure...",
   "Designing scaffolded layout...",
   "Synthesizing key insights...",
@@ -19,9 +21,32 @@ const LOADING_MESSAGES = [
   "Finalizing educational polish..."
 ];
 
+const ELEMENTARY_LOADING_MESSAGES = [
+  "Simplifying for 3rd graders...",
+  "Creating vocabulary cards...",
+  "Drawing cute diagrams...",
+  "Adding fun facts...",
+  "Summoning chibi guides...",
+  "Checking readability...",
+  "Adding quiz corner...",
+  "Polishing pastel colors..."
+];
+
+const PROFESSIONAL_LOADING_MESSAGES = [
+  "Optimizing for LinkedIn...",
+  "Identifying original authors...",
+  "Designing bento grid layout...",
+  "Integrating character into data...",
+  "Creating immersion scenarios...",
+  "Synthesizing actionable insights...",
+  "Decoding industry jargon...",
+  "Finalizing 'Visual MBA' aesthetic..."
+];
+
 function App() {
   const [currentStep, setCurrentStep] = useState<Step>('upload');
   const [inputType, setInputType] = useState<InputType>('image');
+  const [styleMode, setStyleMode] = useState<StyleMode>('deep');
   
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [urlInput, setUrlInput] = useState<string>('');
@@ -31,7 +56,7 @@ function App() {
 
   // Processing state
   const [progress, setProgress] = useState(0);
-  const [loadingMessage, setLoadingMessage] = useState(LOADING_MESSAGES[0]);
+  const [loadingMessage, setLoadingMessage] = useState(DEEP_LOADING_MESSAGES[0]);
 
   const handleImageSelect = (file: File) => {
     setSelectedFile(file);
@@ -72,7 +97,12 @@ function App() {
     setError(null);
     setGeneratedImage(null);
     setProgress(0);
-    setLoadingMessage(LOADING_MESSAGES[0]);
+    
+    let messages = DEEP_LOADING_MESSAGES;
+    if (styleMode === 'elementary') messages = ELEMENTARY_LOADING_MESSAGES;
+    if (styleMode === 'professional') messages = PROFESSIONAL_LOADING_MESSAGES;
+    
+    setLoadingMessage(messages[0]);
 
     // Start progress simulation
     const progressInterval = setInterval(() => {
@@ -88,17 +118,25 @@ function App() {
     // Start message cycling
     let msgIndex = 0;
     const msgInterval = setInterval(() => {
-      msgIndex = (msgIndex + 1) % LOADING_MESSAGES.length;
-      setLoadingMessage(LOADING_MESSAGES[msgIndex]);
+      msgIndex = (msgIndex + 1) % messages.length;
+      setLoadingMessage(messages[msgIndex]);
     }, 2500);
 
     try {
       let result: GeneratedImageResult;
       
       if (inputType === 'image' && selectedFile) {
-        result = await editImageWithGemini(selectedFile, NEKOMIMI_PROMPT);
+        let prompt = NEKOMIMI_PROMPT;
+        if (styleMode === 'elementary') prompt = NEKOMIMI_ELEMENTARY_PROMPT;
+        if (styleMode === 'professional') prompt = NEKOMIMI_PROFESSIONAL_PROMPT;
+        
+        result = await editImageWithGemini(selectedFile, prompt);
       } else {
-        result = await generateImageFromUrl(urlInput, NEKOMIMI_URL_PROMPT);
+        let prompt = NEKOMIMI_URL_PROMPT;
+        if (styleMode === 'elementary') prompt = NEKOMIMI_ELEMENTARY_URL_PROMPT;
+        if (styleMode === 'professional') prompt = NEKOMIMI_PROFESSIONAL_URL_PROMPT;
+        
+        result = await generateImageFromUrl(urlInput, prompt);
       }
       
       // Complete progress
@@ -137,6 +175,12 @@ function App() {
     // Don't clear inputs so user can retry easily if they want
     setGeneratedImage(null);
   };
+
+  const getUrlDescription = () => {
+    if (styleMode === 'elementary') return "We'll simplify and rewrite the website content into a fun, easy-to-read poster for kids.";
+    if (styleMode === 'professional') return "We'll synthesize the link into a professional 'LinkedIn Cheat Sheet' that blends business insights with educational clarity.";
+    return "We'll analyze the content and generate a scaffolded infographic based on the key insights.";
+  }
 
   return (
     <div className="min-h-screen pb-20 flex flex-col">
@@ -186,80 +230,129 @@ function App() {
                 </p>
               </div>
 
-              <div className="bg-white p-6 rounded-3xl shadow-xl shadow-brand-100/50 border border-brand-50 space-y-6">
+              <div className="bg-white rounded-3xl shadow-xl shadow-brand-100/50 border border-brand-50 overflow-hidden">
                 
-                {/* Tabs */}
-                <div className="flex justify-center">
-                  <div className="bg-brand-50 p-1 rounded-xl inline-flex">
+                {/* Style Selection Header */}
+                <div className="bg-brand-50/50 p-4 border-b border-brand-100">
+                  <div className="text-center mb-3">
+                    <span className="text-xs font-bold text-brand-400 uppercase tracking-wider">Choose Magic Style</span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 mx-auto">
                     <button
-                      onClick={() => setInputType('image')}
-                      className={`flex items-center gap-2 px-6 py-2 rounded-lg font-medium text-sm transition-all ${
-                        inputType === 'image' 
-                          ? 'bg-white text-brand-600 shadow-sm' 
-                          : 'text-brand-400 hover:text-brand-500'
+                      onClick={() => setStyleMode('deep')}
+                      className={`flex flex-col items-center justify-center p-3 rounded-xl border-2 transition-all ${
+                        styleMode === 'deep'
+                          ? 'bg-white border-brand-400 shadow-md text-brand-600'
+                          : 'bg-transparent border-transparent hover:bg-white/50 text-gray-500'
                       }`}
                     >
-                      <ImageIcon className="w-4 h-4" />
-                      From Image
+                      <GraduationCap className={`w-6 h-6 mb-1 ${styleMode === 'deep' ? 'text-brand-500' : 'text-gray-400'}`} />
+                      <span className="font-bold text-sm">Deep Dive</span>
+                      <span className="text-[10px] opacity-70">Scaffolded Multi-Level</span>
                     </button>
+
                     <button
-                      onClick={() => setInputType('url')}
-                      className={`flex items-center gap-2 px-6 py-2 rounded-lg font-medium text-sm transition-all ${
-                        inputType === 'url' 
-                          ? 'bg-white text-brand-600 shadow-sm' 
-                          : 'text-brand-400 hover:text-brand-500'
+                      onClick={() => setStyleMode('professional')}
+                      className={`flex flex-col items-center justify-center p-3 rounded-xl border-2 transition-all ${
+                        styleMode === 'professional'
+                          ? 'bg-white border-brand-400 shadow-md text-brand-600'
+                          : 'bg-transparent border-transparent hover:bg-white/50 text-gray-500'
                       }`}
                     >
-                      <Globe className="w-4 h-4" />
-                      From URL
+                      <Briefcase className={`w-6 h-6 mb-1 ${styleMode === 'professional' ? 'text-brand-500' : 'text-gray-400'}`} />
+                      <span className="font-bold text-sm">LinkedIn</span>
+                      <span className="text-[10px] opacity-70">Conference Ready</span>
+                    </button>
+
+                    <button
+                      onClick={() => setStyleMode('elementary')}
+                      className={`flex flex-col items-center justify-center p-3 rounded-xl border-2 transition-all ${
+                        styleMode === 'elementary'
+                          ? 'bg-white border-brand-400 shadow-md text-brand-600'
+                          : 'bg-transparent border-transparent hover:bg-white/50 text-gray-500'
+                      }`}
+                    >
+                      <School className={`w-6 h-6 mb-1 ${styleMode === 'elementary' ? 'text-brand-500' : 'text-gray-400'}`} />
+                      <span className="font-bold text-sm">Classroom</span>
+                      <span className="text-[10px] opacity-70">Elementary (3rd-5th)</span>
                     </button>
                   </div>
                 </div>
 
-                <div className="min-h-[320px]">
-                  {inputType === 'image' ? (
-                    <div className="animate-fade-in-up">
-                      <ImageUploader 
-                        onImageSelect={handleImageSelect}
-                        selectedFile={selectedFile}
-                        onClear={handleClearImage}
-                      />
+                <div className="p-6 space-y-6">
+                  {/* Tabs */}
+                  <div className="flex justify-center">
+                    <div className="bg-gray-100 p-1 rounded-xl inline-flex">
+                      <button
+                        onClick={() => setInputType('image')}
+                        className={`flex items-center gap-2 px-6 py-2 rounded-lg font-medium text-sm transition-all ${
+                          inputType === 'image' 
+                            ? 'bg-white text-gray-800 shadow-sm' 
+                            : 'text-gray-500 hover:text-gray-700'
+                        }`}
+                      >
+                        <ImageIcon className="w-4 h-4" />
+                        From Image
+                      </button>
+                      <button
+                        onClick={() => setInputType('url')}
+                        className={`flex items-center gap-2 px-6 py-2 rounded-lg font-medium text-sm transition-all ${
+                          inputType === 'url' 
+                            ? 'bg-white text-gray-800 shadow-sm' 
+                            : 'text-gray-500 hover:text-gray-700'
+                        }`}
+                      >
+                        <Globe className="w-4 h-4" />
+                        From URL
+                      </button>
                     </div>
-                  ) : (
-                    <div className="animate-fade-in-up flex flex-col justify-center h-80 space-y-4 bg-brand-50/30 rounded-2xl border-2 border-dashed border-brand-200 p-8">
-                      <div className="text-center space-y-2 mb-2">
-                        <div className="w-12 h-12 bg-blue-100 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-2">
-                          <Link className="w-6 h-6" />
-                        </div>
-                        <h3 className="text-lg font-display font-semibold text-gray-800">
-                          Paste a Website URL
-                        </h3>
-                        <p className="text-sm text-gray-500 max-w-xs mx-auto">
-                          We'll analyze the content and generate an infographic based on the key insights.
-                        </p>
+                  </div>
+
+                  <div className="min-h-[320px]">
+                    {inputType === 'image' ? (
+                      <div className="animate-fade-in-up">
+                        <ImageUploader 
+                          onImageSelect={handleImageSelect}
+                          selectedFile={selectedFile}
+                          onClear={handleClearImage}
+                        />
                       </div>
-                      
-                      <input
-                        type="url"
-                        placeholder="https://en.wikipedia.org/wiki/Cat"
-                        value={urlInput}
-                        onChange={(e) => setUrlInput(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition-all text-gray-700 bg-white shadow-sm"
-                      />
-                    </div>
-                  )}
-                </div>
-                
-                <div className="animate-fade-in-up">
-                  <Button 
-                    onClick={handleGenerate} 
-                    variant="accent"
-                    className="w-full h-14 text-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all"
-                    disabled={inputType === 'image' ? !selectedFile : !urlInput.trim()}
-                    leftIcon={<Wand2 className="w-6 h-6" />}
-                  >
-                    {inputType === 'image' ? 'Transform Image' : 'Visualize Insights'}
-                  </Button>
+                    ) : (
+                      <div className="animate-fade-in-up flex flex-col justify-center h-80 space-y-4 bg-brand-50/30 rounded-2xl border-2 border-dashed border-brand-200 p-8">
+                        <div className="text-center space-y-2 mb-2">
+                          <div className="w-12 h-12 bg-blue-100 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <Link className="w-6 h-6" />
+                          </div>
+                          <h3 className="text-lg font-display font-semibold text-gray-800">
+                            Paste a Website URL
+                          </h3>
+                          <p className="text-sm text-gray-500 max-w-xs mx-auto">
+                            {getUrlDescription()}
+                          </p>
+                        </div>
+                        
+                        <input
+                          type="url"
+                          placeholder="https://en.wikipedia.org/wiki/Cat"
+                          value={urlInput}
+                          onChange={(e) => setUrlInput(e.target.value)}
+                          className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition-all text-gray-700 bg-white shadow-sm"
+                        />
+                      </div>
+                    )}
+                  </div>
+                  
+                  <div className="animate-fade-in-up">
+                    <Button 
+                      onClick={handleGenerate} 
+                      variant="accent"
+                      className="w-full h-14 text-lg shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all"
+                      disabled={inputType === 'image' ? !selectedFile : !urlInput.trim()}
+                      leftIcon={<Wand2 className="w-6 h-6" />}
+                    >
+                      {inputType === 'image' ? 'Transform Image' : 'Visualize Insights'}
+                    </Button>
+                  </div>
                 </div>
               </div>
               
