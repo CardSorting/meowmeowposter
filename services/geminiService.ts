@@ -1,8 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 import { GeneratedImageResult } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-
 /**
  * Converts a File object to a Base64 encoded string.
  */
@@ -26,17 +24,20 @@ const fileToGenerativePart = async (file: File): Promise<{ inlineData: { data: s
 };
 
 /**
- * Edits an image using Gemini 2.5 Flash Image based on a text prompt.
+ * Edits an image using Gemini 3 Pro Image based on a text prompt.
  */
 export const editImageWithGemini = async (
   imageFile: File,
   prompt: string
 ): Promise<GeneratedImageResult> => {
   try {
+    // initialize here to ensure we pick up the latest API key if it was just selected
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    
     const imagePart = await fileToGenerativePart(imageFile);
     
-    // Using gemini-2.5-flash-image for image editing tasks as per instructions
-    const model = 'gemini-2.5-flash-image';
+    // Using gemini-3-pro-image-preview for high quality (2K+) and better text rendering
+    const model = 'gemini-3-pro-image-preview';
 
     const response = await ai.models.generateContent({
       model: model,
@@ -45,6 +46,11 @@ export const editImageWithGemini = async (
           imagePart,
           { text: prompt }
         ]
+      },
+      config: {
+        imageConfig: {
+          imageSize: '2K', // Request higher resolution to reduce text artifacts
+        }
       }
     });
 

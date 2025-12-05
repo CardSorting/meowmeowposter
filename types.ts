@@ -10,6 +10,11 @@ export interface ApiError {
 
 export const NEKOMIMI_PROMPT = `Transform this image into a professional nekomimi anime cat-girl children’s educational infographic with a Y2K kawaii pastel aesthetic. Convert ALL people and characters into cute chibi nekomimi (cat-girl) style while preserving their original pose, role, and recognizability. Each character must feature fluffy expressive cat ears, optional cat tail, large sparkling anime eyes, rounded chibi facial proportions, soft blush, small nose, expressive mouth, stylized pastel or holographic hair, and kawaii fashion with frills, bows, and pastel colorways. Maintain high-detail professional anime line quality, clean shading, consistent styling, and maximum moe-moe cuteness across the entire scene.
 
+CRITICAL TEXT & QUALITY INSTRUCTIONS:
+1. RENDER ALL TEXT WITH VECTOR-LIKE SHARPNESS. Text must be fully legible, correctly spelled, and high-contrast.
+2. NO ARTIFACTS: Ensure clean lines, solid fills, and no jpeg compression noise or blurry text.
+3. LAYOUT: Organize information in clear, distinct blocks with rounded corners and pastel backgrounds.
+
 Design the image as a Children’s Educational Poster (3rd–5th grade level) using simple sentences (8–12 words max), pastel colors (pink, mint, baby blue, lavender, peach), and a bulletin-board classroom aesthetic with paper textures, rounded borders, thumbtacks, subtle sparkles, and soft gradients. Use clear readable typography, bold pastel headings, large labels, and generous white space. The layout must follow this exact learning flow from top to bottom:
 Title → Introduction/Hook → Learning Objectives → Vocabulary → Main Content → Examples → Interactive Elements → Review → Summary.
 
