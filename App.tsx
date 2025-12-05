@@ -1,14 +1,14 @@
 
 import React, { useState } from 'react';
-import { Sparkles, Wand2, Download, RefreshCw, AlertCircle, ArrowLeft, Info, Gem, Globe, Image as ImageIcon, Link, GraduationCap, School, Briefcase } from 'lucide-react';
+import { Sparkles, Wand2, Download, RefreshCw, AlertCircle, ArrowLeft, Info, Gem, Globe, Image as ImageIcon, Link, GraduationCap, School, Briefcase, BookOpen } from 'lucide-react';
 import { ImageUploader } from './components/ImageUploader';
 import { Button } from './components/Button';
 import { editImageWithGemini, generateImageFromUrl } from './services/geminiService';
-import { GeneratedImageResult, NEKOMIMI_PROMPT, NEKOMIMI_URL_PROMPT, NEKOMIMI_ELEMENTARY_PROMPT, NEKOMIMI_ELEMENTARY_URL_PROMPT, NEKOMIMI_PROFESSIONAL_PROMPT, NEKOMIMI_PROFESSIONAL_URL_PROMPT } from './types';
+import { GeneratedImageResult, NEKOMIMI_PROMPT, NEKOMIMI_URL_PROMPT, NEKOMIMI_ELEMENTARY_PROMPT, NEKOMIMI_ELEMENTARY_URL_PROMPT, NEKOMIMI_PROFESSIONAL_PROMPT, NEKOMIMI_PROFESSIONAL_URL_PROMPT, NEKOMIMI_ACADEMIC_PROMPT, NEKOMIMI_ACADEMIC_URL_PROMPT } from './types';
 
 type Step = 'upload' | 'processing' | 'result';
 type InputType = 'image' | 'url';
-type StyleMode = 'deep' | 'elementary' | 'professional';
+type StyleMode = 'deep' | 'elementary' | 'professional' | 'academic';
 
 const DEEP_LOADING_MESSAGES = [
   "Analyzing content structure...",
@@ -41,6 +41,18 @@ const PROFESSIONAL_LOADING_MESSAGES = [
   "Synthesizing actionable insights...",
   "Decoding industry jargon...",
   "Finalizing 'Visual MBA' aesthetic..."
+];
+
+const ACADEMIC_LOADING_MESSAGES = [
+  "Structuring curriculum flow...",
+  "Drafting learning objectives...",
+  "Defining core vocabulary...",
+  "Designing infographic process diagram...",
+  "Drawing custom academic icons...",
+  "Compiling analysis section...",
+  "Designing review quiz...",
+  "Summarizing key takeaways...",
+  "Finalizing academic format..."
 ];
 
 function App() {
@@ -101,6 +113,7 @@ function App() {
     let messages = DEEP_LOADING_MESSAGES;
     if (styleMode === 'elementary') messages = ELEMENTARY_LOADING_MESSAGES;
     if (styleMode === 'professional') messages = PROFESSIONAL_LOADING_MESSAGES;
+    if (styleMode === 'academic') messages = ACADEMIC_LOADING_MESSAGES;
     
     setLoadingMessage(messages[0]);
 
@@ -129,12 +142,14 @@ function App() {
         let prompt = NEKOMIMI_PROMPT;
         if (styleMode === 'elementary') prompt = NEKOMIMI_ELEMENTARY_PROMPT;
         if (styleMode === 'professional') prompt = NEKOMIMI_PROFESSIONAL_PROMPT;
+        if (styleMode === 'academic') prompt = NEKOMIMI_ACADEMIC_PROMPT;
         
         result = await editImageWithGemini(selectedFile, prompt);
       } else {
         let prompt = NEKOMIMI_URL_PROMPT;
         if (styleMode === 'elementary') prompt = NEKOMIMI_ELEMENTARY_URL_PROMPT;
         if (styleMode === 'professional') prompt = NEKOMIMI_PROFESSIONAL_URL_PROMPT;
+        if (styleMode === 'academic') prompt = NEKOMIMI_ACADEMIC_URL_PROMPT;
         
         result = await generateImageFromUrl(urlInput, prompt);
       }
@@ -178,7 +193,8 @@ function App() {
 
   const getUrlDescription = () => {
     if (styleMode === 'elementary') return "We'll simplify and rewrite the website content into a fun, easy-to-read poster for kids.";
-    if (styleMode === 'professional') return "We'll synthesize the link into a professional 'LinkedIn Cheat Sheet' that blends business insights with educational clarity.";
+    if (styleMode === 'professional') return "We'll synthesize the link into a professional 'Visual MBA' cheat sheet.";
+    if (styleMode === 'academic') return "We'll restructure the content into a rigorous 9-point curriculum format.";
     return "We'll analyze the content and generate a scaffolded infographic based on the key insights.";
   }
 
@@ -237,7 +253,7 @@ function App() {
                   <div className="text-center mb-3">
                     <span className="text-xs font-bold text-brand-400 uppercase tracking-wider">Choose Magic Style</span>
                   </div>
-                  <div className="grid grid-cols-3 gap-2 mx-auto">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mx-auto">
                     <button
                       onClick={() => setStyleMode('deep')}
                       className={`flex flex-col items-center justify-center p-3 rounded-xl border-2 transition-all ${
@@ -262,6 +278,19 @@ function App() {
                       <Briefcase className={`w-6 h-6 mb-1 ${styleMode === 'professional' ? 'text-brand-500' : 'text-gray-400'}`} />
                       <span className="font-bold text-sm">LinkedIn</span>
                       <span className="text-[10px] opacity-70">Conference Ready</span>
+                    </button>
+
+                    <button
+                      onClick={() => setStyleMode('academic')}
+                      className={`flex flex-col items-center justify-center p-3 rounded-xl border-2 transition-all ${
+                        styleMode === 'academic'
+                          ? 'bg-white border-brand-400 shadow-md text-brand-600'
+                          : 'bg-transparent border-transparent hover:bg-white/50 text-gray-500'
+                      }`}
+                    >
+                      <BookOpen className={`w-6 h-6 mb-1 ${styleMode === 'academic' ? 'text-brand-500' : 'text-gray-400'}`} />
+                      <span className="font-bold text-sm">Academic</span>
+                      <span className="text-[10px] opacity-70">Strict Curriculum</span>
                     </button>
 
                     <button
