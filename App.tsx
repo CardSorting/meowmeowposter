@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { Sparkles, Wand2, Download, RefreshCw, AlertCircle, ArrowLeft, Info, Gem, Globe, Image as ImageIcon, Link, GraduationCap, School, Briefcase, BookOpen } from 'lucide-react';
+import { Sparkles, Wand2, Download, RefreshCw, AlertCircle, ArrowLeft, Info, Gem, Globe, Image as ImageIcon, Link, GraduationCap, School, Briefcase, BookOpen, Languages } from 'lucide-react';
 import { ImageUploader } from './components/ImageUploader';
 import { Button } from './components/Button';
 import { editImageWithGemini, generateImageFromUrl } from './services/geminiService';
@@ -9,6 +9,18 @@ import { GeneratedImageResult, NEKOMIMI_PROMPT, NEKOMIMI_URL_PROMPT, NEKOMIMI_EL
 type Step = 'upload' | 'processing' | 'result';
 type InputType = 'image' | 'url';
 type StyleMode = 'deep' | 'elementary' | 'professional' | 'academic';
+
+const LANGUAGES = [
+  { code: 'English', label: 'English' },
+  { code: 'Japanese', label: 'Japanese (日本語)' },
+  { code: 'Spanish', label: 'Spanish (Español)' },
+  { code: 'French', label: 'French (Français)' },
+  { code: 'German', label: 'German (Deutsch)' },
+  { code: 'Chinese (Simplified)', label: 'Chinese (简体中文)' },
+  { code: 'Korean', label: 'Korean (한국어)' },
+  { code: 'Portuguese', label: 'Portuguese (Português)' },
+  { code: 'Indonesian', label: 'Indonesian (Bahasa Indonesia)' },
+];
 
 const DEEP_LOADING_MESSAGES = [
   "Analyzing content structure...",
@@ -60,6 +72,7 @@ function App() {
   const [currentStep, setCurrentStep] = useState<Step>('upload');
   const [inputType, setInputType] = useState<InputType>('image');
   const [styleMode, setStyleMode] = useState<StyleMode>('deep');
+  const [language, setLanguage] = useState<string>('English');
   
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [urlInput, setUrlInput] = useState<string>('');
@@ -139,11 +152,15 @@ function App() {
     try {
       let result: GeneratedImageResult;
       
+      const languageInstruction = `\n\nOUTPUT LANGUAGE RULE: The entire infographic text MUST be written in ${language}. Ensure cultural nuances, academic terms, and slang are adapted specifically for this language audience.`;
+
       if (inputType === 'image' && selectedFile) {
         let prompt = NEKOMIMI_PROMPT;
         if (styleMode === 'elementary') prompt = NEKOMIMI_ELEMENTARY_PROMPT;
         if (styleMode === 'professional') prompt = NEKOMIMI_PROFESSIONAL_PROMPT;
         if (styleMode === 'academic') prompt = NEKOMIMI_ACADEMIC_PROMPT;
+        
+        prompt += languageInstruction;
         
         result = await editImageWithGemini(selectedFile, prompt);
       } else {
@@ -151,6 +168,8 @@ function App() {
         if (styleMode === 'elementary') prompt = NEKOMIMI_ELEMENTARY_URL_PROMPT;
         if (styleMode === 'professional') prompt = NEKOMIMI_PROFESSIONAL_URL_PROMPT;
         if (styleMode === 'academic') prompt = NEKOMIMI_ACADEMIC_URL_PROMPT;
+        
+        prompt += languageInstruction;
         
         result = await generateImageFromUrl(urlInput, prompt);
       }
@@ -372,6 +391,29 @@ function App() {
                     )}
                   </div>
                   
+                  {/* Language Selector */}
+                  <div className="animate-fade-in-up flex items-center gap-3 bg-white border border-gray-200 rounded-xl px-4 py-2 shadow-sm focus-within:ring-2 focus-within:ring-brand-200 transition-all">
+                    <Languages className="w-5 h-5 text-brand-400" />
+                    <div className="flex-1">
+                      <label htmlFor="language-select" className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-0.5">
+                        Output Language
+                      </label>
+                      <select 
+                        id="language-select"
+                        value={language}
+                        onChange={(e) => setLanguage(e.target.value)}
+                        className="w-full bg-transparent font-medium text-gray-800 outline-none cursor-pointer appearance-none"
+                      >
+                        {LANGUAGES.map(lang => (
+                          <option key={lang.code} value={lang.code}>{lang.label}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="pointer-events-none text-gray-400">
+                      <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" /></svg>
+                    </div>
+                  </div>
+
                   <div className="animate-fade-in-up">
                     <Button 
                       onClick={handleGenerate} 
@@ -380,7 +422,7 @@ function App() {
                       disabled={inputType === 'image' ? !selectedFile : !urlInput.trim()}
                       leftIcon={<Wand2 className="w-6 h-6" />}
                     >
-                      {inputType === 'image' ? 'Transform Image' : 'Visualize Insights'}
+                      {inputType === 'image' ? `Transform Image (${language})` : `Visualize Insights (${language})`}
                     </Button>
                   </div>
                 </div>
