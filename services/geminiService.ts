@@ -55,8 +55,10 @@ export const editImageWithGemini = async (
 
     const content = response.candidates[0].content;
     
-    // Iterate through parts to find the image part
+    // Iterate through parts to find the image part and text part
     let generatedImage: GeneratedImageResult | null = null;
+    let analysisText: string | undefined = undefined;
+    let logicGraph: any = undefined;
 
     if (content.parts) {
       for (const part of content.parts) {
@@ -65,7 +67,39 @@ export const editImageWithGemini = async (
             imageUrl: `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`,
             mimeType: part.inlineData.mimeType
           };
-          break; // Found the image, stop looking
+        } else if (part.text) {
+          // Look for the FIELD_REPORT tags
+          const reportMatch = part.text.match(/FIELD_REPORT_START([\s\S]*?)FIELD_REPORT_END/);
+          if (reportMatch) {
+            analysisText = reportMatch[1].trim();
+          }
+
+          // Look for the LOGIC_GRAPH tags
+          const graphMatch = part.text.match(/LOGIC_GRAPH_START([\s\S]*?)LOGIC_GRAPH_END/);
+          if (graphMatch) {
+            try {
+              let jsonStr = graphMatch[1].trim();
+              // Remove markdown code blocks if present
+              jsonStr = jsonStr.replace(/```json|```/g, '').trim();
+              
+              // Basic validation to ensure it's at least an object
+              if (jsonStr.startsWith('{') && jsonStr.endsWith('}')) {
+                logicGraph = JSON.parse(jsonStr);
+                
+                // Validate structure
+                if (!logicGraph.nodes || !Array.isArray(logicGraph.nodes)) {
+                  console.warn("Logic graph missing nodes array");
+                  logicGraph = undefined;
+                } else if (!logicGraph.links || !Array.isArray(logicGraph.links)) {
+                  console.warn("Logic graph missing links array");
+                  logicGraph = undefined;
+                }
+              }
+            } catch (e) {
+              console.error("Critical failure parsing logic graph JSON:", e);
+              logicGraph = undefined;
+            }
+          }
         }
       }
     }
@@ -74,71 +108,18 @@ export const editImageWithGemini = async (
       throw new Error("The model generated a response, but it did not contain an image. Try refining your prompt.");
     }
 
+    if (analysisText) {
+      generatedImage.analysisText = analysisText;
+    }
+
+    if (logicGraph) {
+      generatedImage.logicGraph = logicGraph;
+    }
+
     return generatedImage;
 
   } catch (error: any) {
     console.error("Error generating image:", error);
-    throw new Error(error.message || "An unexpected error occurred while generating the image.");
-  }
-};
-
-/**
- * Generates an image using Gemini 3 Pro Image based on a URL and prompt, using Google Search grounding.
- */
-export const generateImageFromUrl = async (
-  url: string,
-  promptTemplate: string
-): Promise<GeneratedImageResult> => {
-  try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-    const model = 'gemini-2.5-flash-image';
-
-    // Construct a prompt that includes the URL
-    const fullPrompt = `Source Website URL: ${url}\n\n${promptTemplate}`;
-
-    const response = await ai.models.generateContent({
-      model: model,
-      contents: {
-        parts: [
-          { text: fullPrompt }
-        ]
-      }
-    });
-
-    if (!response.candidates || response.candidates.length === 0) {
-      throw new Error("No candidates returned from Gemini API.");
-    }
-
-    const content = response.candidates[0].content;
-    
-    // Iterate through parts to find the image part
-    let generatedImage: GeneratedImageResult | null = null;
-
-    if (content.parts) {
-      for (const part of content.parts) {
-        if (part.inlineData && part.inlineData.data) {
-          generatedImage = {
-            imageUrl: `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`,
-            mimeType: part.inlineData.mimeType
-          };
-          break; 
-        }
-      }
-    }
-
-    if (!generatedImage) {
-      // It's possible the model returned text explaining why it couldn't generate the image (e.g. can't access URL)
-      const textPart = content.parts?.find(p => p.text)?.text;
-      if (textPart) {
-        throw new Error(`Gemini could not generate an image: ${textPart}`);
-      }
-      throw new Error("The model generated a response, but it did not contain an image.");
-    }
-
-    return generatedImage;
-
-  } catch (error: any) {
-    console.error("Error generating image from URL:", error);
     throw new Error(error.message || "An unexpected error occurred while generating the image.");
   }
 };
