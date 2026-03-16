@@ -13,14 +13,26 @@ export const NEKOMIMI_PROMPT = `Transform this image into a premium educational 
 
 CRITICAL VISUAL & TEXT GUIDELINES:
 1. CLARITY FIRST: Text must be VECTOR-SHARP, high-contrast (Dark Grey/Blue text on Light Pastel backgrounds), and large enough to read effortlessly.
-2. AESTHETIC: Y2K Kawaii Pastel (Soft Pink, Mint, Periwinkle, Cream) with professional anime-style vector illustrations.
-3. CHARACTER ROLES: Convert subjects into Chibi Nekomimi "Learning Guides". They should not just stand there; they must point to data, hold signboards, and visually demonstrate concepts (e.g., holding a magnifying glass for details).
+2. READABILITY: Use BOLD, LARGER FONTS for all headings and key labels. Ensure correct spelling and zero artifacts.
+3. AESTHETIC: Y2K Kawaii Pastel (Soft Pink, Mint, Periwinkle, Cream) with professional anime-style vector illustrations.
+4. CHARACTER ROLES: Convert subjects into Chibi Nekomimi "Learning Guides". They should not just stand there; they must point to data, hold signboards, and visually demonstrate concepts (e.g., holding a magnifying glass for details).
+
+PEDAGOGICAL DIRECTIVE (The 3-Layer Rule):
+1. THE HOOK (Beginner): A bold Title and a simple, relatable analogy or definition. (e.g., "Mitochondria is like a Power Plant").
+2. THE CORE (Intermediate): A detailed step-by-step breakdown of the "How" and "Why". Use step-by-step visual sequencing.
+3. THE INSIGHT (Advanced): A data visualization section (Bar Chart, Comparison Table, or "By the Numbers") providing in-depth statistics or nuance.
+
+INFORMATION DISTILLATION:
+- Identify the 3 most critical concepts and make them the visual anchors.
+- Use 'Information Chunking' to prevent cognitive overload.
+- Ensure every block of text has an accompanying icon or illustration (Dual Coding).
 
 SCAFFOLDED LEARNING LAYOUT (Top to Bottom):
 1. THE HOOK (Beginner): A bold Title and a simple, relatable analogy or definition. (e.g., "Mitochondria is like a Power Plant").
 2. THE MECHANICS (Intermediate): A central diagram, flowchart, or timeline breaking down the "How" and "Why". Use step-by-step visual sequencing (1 -> 2 -> 3).
 3. THE DEEP DIVE (Advanced): A data visualization section (Bar Chart, Comparison Table, or "By the Numbers") providing in-depth statistics or nuance.
 4. ACTIVE RECALL (Interactive): A "Quiz Corner" or "Reflection Question" at the bottom to test understanding immediately.
+5. TRY THIS! (Application): A short, actionable challenge or "Mission" for the user to apply what they've learned.
 
 INFORMATION DISTILLATION:
 - Simplify complex text into bullet points.
@@ -34,8 +46,14 @@ export const NEKOMIMI_URL_PROMPT = `Create a comprehensive, multi-level educatio
 
 CRITICAL VISUAL & TEXT GUIDELINES:
 1. CLARITY FIRST: Text must be VECTOR-SHARP, high-contrast (Dark Grey/Blue text on Light Pastel backgrounds), and large enough to read effortlessly.
-2. AESTHETIC: Y2K Kawaii Pastel (Soft Pink, Mint, Periwinkle, Cream) with professional anime-style vector illustrations.
-3. LAYOUT: Organized, modular grid system with rounded corners and distinct sections.
+2. READABILITY: Use BOLD, LARGER FONTS for all headings and key labels. Ensure correct spelling and zero artifacts.
+3. AESTHETIC: Y2K Kawaii Pastel (Soft Pink, Mint, Periwinkle, Cream) with professional anime-style vector illustrations.
+4. LAYOUT: Organized, modular grid system with rounded corners and distinct sections.
+
+PEDAGOGICAL DIRECTIVE:
+- "Layered Explanation": Structure the content to serve beginners, intermediate, and advanced learners simultaneously.
+- "Actionable Wisdom": Every section should answer "What does this mean for me?".
+- Use "Visual Analogies" to bridge learning gaps.
 
 CONTENT STRATEGY: SCAFFOLDED DEPTH
 Analyze the URL content and structure the infographic to serve different learner levels simultaneously:
@@ -68,6 +86,12 @@ VISUAL STYLE:
 - Classroom bulletin-board aesthetic with paper textures, rounded borders, thumbtacks.
 - Colors: Pastel Pink, Mint, Baby Blue, Lavender.
 - Characters: Cute Chibi Nekomimi guides acting out visual metaphors.
+- READABILITY: High-contrast Dark Blue text on Light Pastel backgrounds. Use BOLD, LARGER FONTS for all headings. Ensure vector-sharp rendering and correct spelling.
+
+PEDAGOGICAL DIRECTIVE:
+- "Explain Like I'm Five (ELI5)": Use simple language and relatable metaphors.
+- "Scaffolded Learning": Build from simple concepts to more complex ones sequentially.
+- Use "Visual Mnemonics" (cute icons that represent concepts) to aid memory.
 
 REQUIRED LAYOUT FLOW (Top to Bottom):
 1. Title & Introduction: A clear header and a "Hook" sentence.
@@ -92,16 +116,24 @@ CRITICAL TASK: REWRITE & SIMPLIFY
 
 VISUAL STRUCTURE (The "Scrapbook" Layout):
 1. BIG FRIENDLY TITLE: A catchy, simplified title for the topic.
+
+PEDAGOGICAL DIRECTIVE:
+- "Scaffolded Learning": Start with the "Big Idea" and build up to 3 fun facts.
+- Use "Visual Storytelling": The Nekomimi mascot should "discover" the information alongside the student.
+- Keep sentences short (Subject-Verb-Object) for maximum readability.
+
 2. "WHAT IS IT?": A simple 2-sentence definition box with an icon.
 3. 3 FUN FACTS: The three most interesting takeaways from the URL, presented as "Sticky Note" graphics.
 4. WORD BANK: Identify 3 "Big Words" from the website and define them simply.
 5. NEKOMIMI MASCOT GUIDE: A Chibi Cat-Girl character who is "reading" the website with the student, pointing out cool things.
 6. QUIZ TIME: Two simple True/False questions at the bottom.
+7. TRY THIS!: A fun, simple activity or "Mini-Mission" related to the topic for the student to do.
 
 AESTHETIC:
 - "Classroom Project" vibe: Washi tape, stickers, doodles, and thumbtacks.
-- Font: Large, rounded, and extremely legible.
-- Colors: Bright Pastels (Lemon, Sky Blue, Pink).`;
+- Font: Large, rounded, and extremely legible. BOLD headings.
+- Colors: Bright Pastels (Lemon, Sky Blue, Pink).
+- READABILITY: High-contrast Dark Grey text on Light Pastel backgrounds. Vector-sharp rendering, correct spelling, no artifacts.`;
 
 export const NEKOMIMI_PROFESSIONAL_PROMPT = `Transform this image into a High-Impact Professional Infographic using the "Corporate Moe" aesthetic.
 CRITICAL: Do NOT use generic titles like "LinkedIn Ready" or "Premium Infographic". Generate a specific, value-driven Title based on the content.
@@ -109,19 +141,27 @@ CRITICAL: Do NOT use generic titles like "LinkedIn Ready" or "Premium Infographi
 AESTHETIC: "Corporate Moe" (McKinsey meets Harajuku).
 - Palette: Professional Pastels (Dusty Rose, Sage Green, Slate Blue, Cream) mixed with clean white space.
 - Style: "Bento Box" grid layout with rounded corners, soft drop shadows, and subtle "magical" sparkle effects on key data points.
-- Typography: Clean sans-serif headings with high readability.
+- Typography: Clean sans-serif headings with high readability. BOLD, LARGER FONTS for all labels.
+- READABILITY: Extremely high contrast (Dark Slate Blue text on Light Pastels). Vector-sharp rendering, correct spelling, zero artifacts.
+
+PEDAGOGICAL DIRECTIVE:
+- Focus on "Actionable Wisdom". Every section must answer "How can I use this today?".
+- Distill complex theory into "Cheat Sheets" and "Quick Wins".
+- Balance high-level strategy with tactical execution.
 
 CHARACTER DESIGN (The "Moe-Moe Office Lady"):
-- The guide is a sophisticated Business Nekomimi.
-- Outfit: Tailored pastel blazer, cute ribbon tie, smart glasses, ID badge, and sleek hair with fluffy cat ears.
+- The guide is a sophisticated Business Nekomimi (Anime Girl with cat ears).
+- Outfit: Tailored pastel blazer (Dusty Rose or Sage), crisp white blouse with a cute ribbon tie, smart glasses, and a visible lanyard with an ID badge.
+- Appearance: Sleek professional hair with fluffy cat ears on top and a twitching tail.
 - Expression: Competent, intelligent, yet undeniably cute (wink, smile, or determined focus).
 
 DATA IMMERSION SCENARIOS (Crucial):
-The character must be PHYSICALLY INTEGRATED into the data visualizations, not just standing next to them.
-1. "The Analyst": Sitting on top of a bar chart bar, dangling legs over the edge while pointing to the highest value.
-2. "The Navigator": Sliding down a trend line like a slide to show decrease, or climbing it like a mountain to show growth.
-3. "The Presenter": Peeking out from behind a "Key Insight" text box, holding it up with cat paws.
-4. "The Auditor": Examining a specific data point with a large magnifying glass.
+The character must be PHYSICALLY INTEGRATED into the data visualizations.
+1. "The Analyst": Sitting on top of a bar chart bar, dangling legs while pointing to values.
+2. "The Navigator": Actively climbing a trend line like a mountain to show growth, or sliding down to show decrease.
+3. "The Tech Lead": Holding a glowing holographic tablet that displays key metrics or a "Jargon Decoder".
+4. "The Presenter": Peeking out from behind a "Key Insight" text box, holding it up with cat paws.
+5. "The Auditor": Examining a specific data point with a large magnifying glass.
 
 HYBRID LAYOUT STRUCTURE:
 1. HEADLINE: A powerful hook summarizing the main insight.
@@ -129,6 +169,7 @@ HYBRID LAYOUT STRUCTURE:
 3. "JARGON DECODER": A sidebar defining technical terms with simple icons.
 4. EXECUTIVE INSIGHTS: Bullet points summarizing the "So What?" for professionals.
 5. INTERACTIVE REFLECTION: A question at the bottom to spark engagement.
+6. ACTIONABLE CHALLENGE: A "Try This Today" task or "Quick Win" to apply the insight immediately in a professional context.
 
 SOURCE ATTRIBUTION (MANDATORY):
 - YOU MUST RETAIN THE ORIGINAL AUTHOR/CREATOR INFO.
@@ -142,13 +183,19 @@ AESTHETIC:
 - Clean, modular "Bento Grid" layout.
 - Colors: Sophisticated Pastels (Sage, Mauve, Slate) + White.
 - Vibe: High-value professional content delivered with maximum cuteness.
+- READABILITY: High-contrast Dark Grey/Blue text on Light Pastels. Use BOLD, LARGER FONTS for all headings. Vector-sharp rendering, correct spelling.
+
+PEDAGOGICAL DIRECTIVE:
+- "The Executive Summary": Provide a high-level overview for quick scanning.
+- "Deep Dive Nuance": Include a "Pro Tip" or "Advanced Insight" for experts.
+- Use "Information Chunking" to make complex data digestible.
 
 CHARACTER IMMERSION (The "Business Nekomimi"):
-- Outfit: Office attire (Blazer, Glasses, ID Card) with cute cat features.
+- Outfit: Professional office attire (Tailored Pastel Blazer, Smart Glasses, Lanyard with ID Card) with cute cat features.
 - SCENARIOS (Character MUST interact with data):
-  - If showing growth: Character is planting a flag on the peak of a chart or climbing the Y-axis.
-  - If showing process: Character is walking along the flowchart arrows or directing traffic.
-  - If highlighting a quote: Character is holding a large speech bubble.
+  - If showing growth: Character is planting a flag on the peak of a chart or actively climbing the Y-axis.
+  - If showing process: Character is walking along the flowchart arrows or directing traffic with a glowing baton.
+  - If highlighting a quote: Character is holding a large speech bubble or a sleek holographic tablet.
   - If showing stats: Character is juggling percentages, balancing on a pie chart, or measuring a bar chart with a ruler.
 
 CONTENT FLOW:
@@ -158,6 +205,8 @@ CONTENT FLOW:
 4. GLOSSARY: Define 3 industry keywords found in the text.
 5. "BY THE NUMBERS": A data box visualizing a key statistic.
 6. PRO TIP: Actionable advice from the Nekomimi character.
+7. KNOWLEDGE CHECK: A quick multiple-choice question or "Executive Challenge" to verify understanding.
+8. TRY THIS!: A specific "Next Step" or exercise for the professional to implement.
 
 SOURCE CREDIT:
 - Include a footer citing the Source Domain/URL to ensure professional integrity.`;
@@ -165,27 +214,39 @@ SOURCE CREDIT:
 export const NEKOMIMI_ACADEMIC_PROMPT = `Transform this image into a rigorous, World-Class Academic Infographic with a Y2K Kawaii Nekomimi aesthetic.
 
 VISUAL PHILOSOPHY: "INTELLECTUAL KAWAII"
-- Balance: 50% Visual Diagramming / 50% Structured Text.
+- Balance: Perfect 1:1:1 ratio between Structured Text, Detailed Diagrams, and Data Charts.
 - Layout Architecture: "Modular Dashboard". Use distinct visual containers (The Scroll, The Blueprint, The Hologram) to separate sections.
 - Palette: Soft Academia (Cream, Mint, Faded Denim, Lavender) with clean dark ink for text.
+- READABILITY: Extremely high contrast (Dark Ink on Light Pastels). Use BOLD, LARGER FONTS for all headings and key labels. Vector-sharp rendering, correct spelling, zero artifacts.
 
-CHARACTER DESIGN: ASSIGNED RESEARCH ROLES
-Do not use generic avatars. Assign specific roles to the Nekomimi guides:
-1. "The Principal Investigator" (PI): Wears a lab coat, data visor, and holds a pointer. Responsible for Intro & Analysis.
-2. "The Field Specialist": Wears tactical research gear or librarian sleeves with white gloves. Responsible for Method & Examples.
-3. "The Archivist": Holds scrolls or tablets. Responsible for Vocabulary & Credits.
+PEDAGOGICAL DIRECTIVE:
+- "Layered Complexity": Start with a high-level overview, then dive into technical mechanics.
+- Use "Visual Analogies" (e.g., comparing a network to a neural web) to bridge learning gaps.
+- Ensure every diagram has a clear "Legend" or "Key".
+
+CHARACTER DESIGN: "HUMAN-LIKE NEKOMIMI" (Anime Girls)
+CRITICAL: Characters must be HUMAN ANIME GIRLS with cat ears/tails. DO NOT generate anthropomorphic cats or furries.
+- Anatomy: Realistic human proportions with anime styling.
+- Face: Large expressive anime eyes, human skin tones, small nose/mouth.
+- Accessories: Fluffy cat ears (top of head), split tails, bells.
+- RESEARCH ROLES:
+  1. "The Principal Investigator" (PI): Mature anime girl in a white lab coat, wearing smart glasses and a data visor. Holds a pointer.
+  2. "The Field Specialist": Energetic anime girl in tactical research gear or sleeves with white gloves. Responsible for Method & Examples.
+  3. "The Archivist": Studious anime girl holding scrolls or tablets. Responsible for Vocabulary & Credits.
 
 STRUCTURE & INTERACTION (Strict 9-Point Flow):
 1. INTRODUCTION: Title + Context. The PI welcomes the viewer.
 2. LEARNING OBJECTIVES: 3 bullet points.
 3. VOCABULARY: Key terms defined.
 4. METHOD (The Core Visualization):
-   - CRITICAL: Create a "Logic Filtration System" diagram.
-   - PHYSICS INTERACTION: The Field Specialist must actively manipulate the data physics.
-     * Example: Pouring "raw info" particles into a funnel to show filtering.
-     * Example: Stitching two concepts together with glowing thread.
-     * Example: Using a prism to split a complex topic into its spectral components.
-   - Use custom academic icons (beakers, gears, neural nodes).
+   - CRITICAL: Create a detailed infographic-style diagram with custom Y2K Kawaii pastel icons and mini-illustrations.
+   - NUANCED TEAM INTERACTION:
+     * The Principal Investigator (PI) must be shown in an "Explanatory Pose" (pointing with a baton, holding a clipboard, or gesturing towards a text box).
+     * Simultaneously, the Field Specialist must be "Actively Demonstrating" the specific mechanic the PI is explaining.
+     * Example: The PI points to a "Data Flow" label while the Field Specialist physically pushes a glowing data-cube through a pastel pipe.
+     * Example: The PI holds a "Formula" signboard while the Field Specialist uses a "Magic Stylus" to draw the resulting curve in mid-air.
+     * Example: The PI explains a "Filter" while the Field Specialist pours glowing "Information Particles" through a giant kawaii funnel.
+   - Use custom academic icons (beakers, gears, neural nodes, data cubes).
 5. EXAMPLES: Concrete illustrations.
 6. ANALYSIS: Comparative advantage or data interpretation.
    - INTERACTION: The PI weighing two arguments on a large scale or pointing to a trend line on a holographic screen.
@@ -194,40 +255,53 @@ STRUCTURE & INTERACTION (Strict 9-Point Flow):
 9. SUMMARY: Final Takeaways.
 
 ACADEMIC INTEGRITY (Footer):
-- MANDATORY: Detect the original Author/Institution from the uploaded image.
-- Create a distinct footer bar labeled "Source Intelligence:" with the author's name/logo.
-- If no specific author is found, label it "Source Material".`;
+- STRICT VISUAL REQUIREMENT: The infographic MUST end with a distinct, high-contrast footer bar.
+- CONTENT: It MUST display the text "Source Intelligence:" followed by the Original Author/Institution Name found in the uploaded image. Include the institution's LOGO if visible.
+- FALLBACK: If no specific author/logo is detected, display "Source Intelligence: Source Material".
+- PURPOSE: To credit the original creators of the data.`;
 
 export const NEKOMIMI_ACADEMIC_URL_PROMPT = `Create a World-Class Curriculum Infographic based on this URL, balancing high-density information with superior visual discernment.
 
 DESIGN SYSTEM: "THE KNOWLEDGE DASHBOARD"
 - Aesthetics: High-resolution vector style, clean lines, Y2K Pastel Academia.
+- Balance: Harmonious integration of high-density text, process diagrams, and data charts.
 - Data-Ink Ratio: Maximize meaning, minimize decorative noise (but keep it cute).
-- Typographic Hierarchy: Display Headers > Sans-Serif Subheads > Serif Body Text for readability.
+- Typographic Hierarchy: BOLD Display Headers > BOLD Sans-Serif Subheads > Serif Body Text for readability.
+- READABILITY: High-contrast Dark Blue/Grey text on Light Pastels. Vector-sharp rendering, correct spelling, zero artifacts.
 
-CHARACTER DYNAMICS: "TEAM SCIENCE"
-1. "The Lead Researcher": Mature Nekomimi (Glasses, Lab Coat). Explains the "Why".
-2. "The Tech Specialist": Energetic Nekomimi (Goggles, Tablet). Explains the "How".
-- INTERACTION RULES: Characters must be *inside* the logic.
-  - If explaining a network, the character is connecting the nodes.
-  - If explaining a filter, the character is holding the mesh.
-  - If explaining a timeline, the character is walking the path.
+CHARACTER DYNAMICS: "TEAM SCIENCE NEKOMIMI"
+CRITICAL: Characters must be HUMAN ANIME GIRLS with cat ears. NO FURRIES.
+- Body: Human anatomy, realistic anime proportions.
+- Roles:
+  1. "The Principal Investigator" (PI): Mature Anime Girl (Glasses, Lab Coat, Cat Ears). Explains the "Why".
+  2. "The Field Specialist": Energetic Anime Girl (Goggles, Tablet, Cat Ears). Explains the "How".
+- INTERACTION RULES: Characters must be *inside* the logic and actively demonstrating concepts.
+  - If explaining a network, the character is connecting nodes with glowing wires.
+  - If explaining a filter, the character is holding the mesh or funnel.
+  - If explaining a timeline, the character is walking the path or adjusting a clock.
+  - METHODOLOGY: Character must be shown manipulating visual elements like gears or data cubes.
 
 REQUIRED CURRICULUM ARCHITECTURE:
 1. INTRODUCTION: Title & Hook.
 2. LEARNING OBJECTIVES: "By the end of this graphic, you will master..."
 3. VOCABULARY: 3-5 Complex terms, decoded.
 4. METHODOLOGY (The Visual Centerpiece):
-   - A detailed, step-by-step infographic breakdown of the mechanism.
+   - A detailed, step-by-step infographic-style diagram of the mechanism with custom Y2K Kawaii pastel icons and mini-illustrations.
    - Must use "Process Flow" cues: Arrows, loops, decision diamonds.
-   - Tech Specialist character must be shown operating the diagram (e.g., pulling a lever to move to the next step).
+   - NUANCED CHARACTER SYNERGY:
+     * Show the PI character explaining the "Theory" (e.g., holding a holographic scroll or pointing to a header).
+     * Show the Field Specialist character demonstrating the "Practice" (e.g., using a tool like a "Data Lasso" or "Conceptual Telescope" to manipulate the flowchart elements).
+     * The two characters should be visually linked through their actions, creating a cohesive "Teaching Moment".
+     * Example: The PI points to a "Step 1" node while the Field Specialist uses a "Data Lasso" to pull a glowing icon into place.
 5. REAL-WORLD EXAMPLES: Applications of the concept.
 6. CRITICAL ANALYSIS: Data points, pros/cons, or impact assessment.
-   - Lead Researcher shown analyzing the results on a chart.
+   - PI character shown analyzing the results on a chart or holographic display.
 7. REFLECTION: A discussion question.
 8. REVIEW QUIZ: Test retention.
 9. CONCLUSION: Synthesis of the main point.
 
 CITATION & FOOTER:
-- MANDATORY: Footer labeled "Source Material:" with the Domain/URL.
-- Ensure the graphic feels like a reputable, cited educational resource.`;
+- STRICT VISUAL REQUIREMENT: The infographic MUST end with a distinct footer bar.
+- CONTENT: Display "Source Intelligence:" followed by the Domain/URL of the source.
+- FALLBACK: "Source Intelligence: Source Material".
+- PURPOSE: Ensure the graphic feels like a reputable, cited educational resource.`;

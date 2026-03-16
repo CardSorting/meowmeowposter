@@ -36,8 +36,8 @@ export const editImageWithGemini = async (
     
     const imagePart = await fileToGenerativePart(imageFile);
     
-    // Using gemini-3-pro-image-preview for high quality (2K+) and better text rendering
-    const model = 'gemini-3-pro-image-preview';
+    // Using gemini-2.5-flash-image for free tier usage
+    const model = 'gemini-2.5-flash-image';
 
     const response = await ai.models.generateContent({
       model: model,
@@ -46,11 +46,6 @@ export const editImageWithGemini = async (
           imagePart,
           { text: prompt }
         ]
-      },
-      config: {
-        imageConfig: {
-          imageSize: '2K', // Request higher resolution to reduce text artifacts
-        }
       }
     });
 
@@ -96,7 +91,7 @@ export const generateImageFromUrl = async (
 ): Promise<GeneratedImageResult> => {
   try {
     const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-    const model = 'gemini-3-pro-image-preview';
+    const model = 'gemini-2.5-flash-image';
 
     // Construct a prompt that includes the URL
     const fullPrompt = `Source Website URL: ${url}\n\n${promptTemplate}`;
@@ -107,13 +102,6 @@ export const generateImageFromUrl = async (
         parts: [
           { text: fullPrompt }
         ]
-      },
-      config: {
-        // Enable Google Search to read the URL content
-        tools: [{ googleSearch: {} }],
-        imageConfig: {
-          imageSize: '2K',
-        }
       }
     });
 
